@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <Button
+            android:id="@+id/btnAtras"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/matr_atras"
+            android:textColor="#8E0000"
+            android:textStyle="bold"
+            android:backgroundTint="#FFEBEE" />
+
+        <TextView
+            android:id="@+id/tvTituloMatriculas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/matr_titulo"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#8E0000"
+            android:layout_marginTop="20dp" />
+
+        <TextView
+            android:id="@+id/tvSubtituloMatriculas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textColor="#616161"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvResumenMatriculas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:layout_marginTop="8dp" />
+
+        <ProgressBar
+            android:id="@+id/progresoMatriculas"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#C62828"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/layoutErrorMatriculas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvErrorMatriculas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#C62828"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnReintentarMatriculas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/matr_reintentar"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#C62828"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutContenidoMatriculas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Formularios (se ocultan si el curso está finalizado) -->
+            <LinearLayout
+                android:id="@+id/layoutFormMatricula"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/matr_matricular_titulo"
+                    android:textSize="21sp"
+                    android:textStyle="bold"
+                    android:textColor="#8E0000"
+                    android:layout_marginTop="24dp" />
+
+                <View
+                    android:layout_width="50dp"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="6dp"
+                    android:background="#C62828" />
+
+                <RadioGroup
+                    android:id="@+id/rgTipoReferencia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <RadioButton
+                        android:id="@+id/rbRefEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/matr_ref_email"
+                        android:textColor="#212121" />
+
+                    <RadioButton
+                        android:id="@+id/rbRefCedula"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/matr_ref_cedula"
+                        android:textColor="#212121" />
+
+                    <RadioButton
+                        android:id="@+id/rbRefId"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/matr_ref_id"
+                        android:textColor="#212121" />
+                </RadioGroup>
+
+                <EditText
+                    android:id="@+id/etReferencia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/matr_hint_email"
+                    android:inputType="textEmailAddress"
+                    android:textColor="#212121"
+                    android:textColorHint="#757575"
+                    android:padding="14dp" />
+
+                <Button
+                    android:id="@+id/btnMatricular"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/matr_btn_matricular"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:backgroundTint="#C62828"
+                    android:minHeight="50dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/matr_lote_titulo"
+                        android:textSize="21sp"
+                        android:textStyle="bold"
+                        android:textColor="#8E0000"
+                        android:layout_marginTop="28dp" />
+
+                    <View
+                        android:layout_width="50dp"
+                        android:layout_height="4dp"
+                        android:layout_marginTop="6dp"
+                        android:background="#C62828" />
+
+                    <EditText
+                        android:id="@+id/etLote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/matr_lote_hint"
+                        android:inputType="textMultiLine|textEmailAddress"
+                        android:minLines="4"
+                        android:gravity="top"
+                        android:textColor="#212121"
+                        android:textColorHint="#757575"
+                        android:padding="14dp"
+                        android:layout_marginTop="10dp" />
+
+                    <Button
+                        android:id="@+id/btnMatricularLote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/matr_btn_lote"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:backgroundTint="#C62828"
+                        android:minHeight="50dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvAvisoFinalizado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/matr_curso_finalizado"
+                android:textColor="#8E0000"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/matr_inscritos_titulo"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:textColor="#8E0000"
+                android:layout_marginTop="28dp" />
+
+            <View
+                android:layout_width="50dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="6dp"
+                android:background="#C62828" />
+
+            <TextView
+                android:id="@+id/tvInscritosVacio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/matr_inscritos_vacio"
+                android:textColor="#616161"
+                android:layout_marginTop="10dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/layoutInscritos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/matr_espera_titulo"
+                    android:textSize="21sp"
+                    android:textStyle="bold"
+                    android:textColor="#8E0000"
+                    android:layout_marginTop="28dp" />
+
+                <View
+                    android:layout_width="50dp"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="6dp"
+                    android:background="#C62828" />
+
+                <TextView
+                    android:id="@+id/tvEsperaVacia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/matr_espera_vacia"
+                    android:textColor="#616161"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/layoutEspera"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
