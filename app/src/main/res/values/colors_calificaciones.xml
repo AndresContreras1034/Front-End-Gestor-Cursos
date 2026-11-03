@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gpa_sin_notas">#757575</color>
+    <color name="gpa_aprobando">#2E7D32</color>
+    <color name="gpa_en_riesgo">#EF6C00</color>
+    <color name="gpa_reprobando">#C62828</color>
+</resources>

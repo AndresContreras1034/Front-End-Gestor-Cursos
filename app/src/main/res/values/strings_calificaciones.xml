@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mis calificaciones (F) -->
+    <string name="cal_atras">← Atrás</string>
+    <string name="cal_titulo">Mis calificaciones</string>
+    <string name="cal_elige_curso">Elige un curso para ver tus calificaciones</string>
+    <string name="cal_sin_cursos">No estás inscrito en ningún curso activo.</string>
+    <string name="cal_reintentar">Reintentar</string>
+    <string name="cal_cambiar_curso">Cambiar de curso</string>
+    <string name="cal_vacio">Aún no tienes actividades calificadas en este curso. Cuando tu docente califique tus entregas, aparecerán aquí.</string>
+    <string name="cal_total">Actividades calificadas: %1$d</string>
+    <string name="cal_corte">Corte %1$d</string>
+    <string name="cal_sin_corte">Sin corte</string>
+    <string name="cal_tematica">Temática: %1$s</string>
+    <string name="cal_nota">%1$s / %2$s</string>
+    <string name="cal_retro_titulo">Retroalimentación</string>
+    <string name="cal_fecha_calificacion">Calificada el %1$s</string>
+    <string name="cal_tardia">Entrega tardía</string>
+    <string name="cal_curso_vacio_nombre">Curso</string>
+
+    <!-- Pestaña GPA (G) -->
+    <string name="gpa_tab_contenido">Contenido</string>
+    <string name="gpa_tab_gpa">GPA</string>
+    <string name="gpa_titulo_valor">GPA (escala 0 – 5)</string>
+    <string name="gpa_formula_ayuda">Cada nota se normaliza: nota ÷ puntaje máximo × 5. Con cortes, sus promedios se ponderan por porcentaje; los cortes sin notas aún no cuentan.</string>
+    <string name="gpa_estado_sin_notas">Sin notas</string>
+    <string name="gpa_estado_aprobando">Aprobando</string>
+    <string name="gpa_estado_en_riesgo">En riesgo</string>
+    <string name="gpa_estado_reprobando">Reprobando</string>
+    <string name="gpa_nota_minima">Nota mínima para aprobar: %1$s</string>
+    <string name="gpa_progreso_titulo">Avance del curso</string>
+    <string name="gpa_leyenda">Calificado: %1$s%% · Pendiente: %2$s%%</string>
+    <string name="gpa_desglose_titulo">Desglose por corte</string>
+    <string name="gpa_corte_titulo">Corte %1$d · %2$s%%</string>
+    <string name="gpa_corte_promedio">Promedio: %1$s</string>
+    <string name="gpa_corte_actividades">%1$d de %2$d actividades calificadas</string>
+    <string name="gpa_corte_fechas">%1$s – %2$s</string>
+    <string name="gpa_proy_necesitas">Necesitas %1$s en el %2$s%% restante para aprobar.</string>
+    <string name="gpa_proy_imposible">Con el porcentaje que queda ya no alcanzas matemáticamente la nota mínima para aprobar.</string>
+    <string name="gpa_proy_aprobado">¡Felicitaciones! Ya alcanzaste la nota mínima para aprobar.</string>
+    <string name="gpa_reintentar">Reintentar</string>
+</resources>

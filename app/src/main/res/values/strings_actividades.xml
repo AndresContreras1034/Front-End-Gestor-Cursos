@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="act_corte_label">Corte</string>
+    <string name="act_tematica_label">Temática</string>
+    <string name="act_corte_placeholder">Selecciona un corte (obligatorio)</string>
+    <string name="act_tematica_placeholder">Sin temática (opcional)</string>
+    <string name="act_corte_opcion">Corte %1$d · %2$s – %3$s (%4$s%%)</string>
+    <string name="act_rango_corte">Fecha permitida: %1$s – %2$s</string>
+    <string name="act_corte_obligatorio">Debes elegir el corte de la actividad</string>
+    <string name="act_fecha_primero_corte">Primero elige el corte para limitar la fecha</string>
+    <string name="act_fecha_fuera_corte">La fecha límite debe estar dentro del corte seleccionado</string>
+    <string name="act_fecha_reiniciada">La fecha quedó fuera del nuevo corte; elígela de nuevo</string>
+    <string name="act_curso_finalizado">El curso está finalizado: no se pueden crear actividades</string>
+    <string name="act_sin_fecha">Sin fecha seleccionada</string>
+    <string name="act_fecha_limite">Fecha límite: %1$s</string>
+    <string name="act_puntaje_hint">Puntaje máximo (opcional, sin tope fijo)</string>
+    <string name="act_chip_corte">Corte %1$d</string>
+</resources>

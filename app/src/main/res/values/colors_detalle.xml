@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="detalle_estado_borrador">#757575</color>
+    <color name="detalle_estado_abierto">#2E7D32</color>
+    <color name="detalle_estado_en_curso">#1565C0</color>
+    <color name="detalle_estado_finalizado">#8E0000</color>
+    <color name="detalle_acento">#C62828</color>
+    <color name="detalle_acento_oscuro">#8E0000</color>
+    <color name="detalle_acento_claro">#FFEBEE</color>
+    <color name="detalle_texto">#212121</color>
+    <color name="detalle_texto_sec">#616161</color>
+    <color name="detalle_card_bg">#F5F5F5</color>
+</resources>

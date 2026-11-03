@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Comunes -->
+    <string name="atras">← Atrás</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="error_generico_http">Error (%1$d)</string>
+    <string name="error_conexion">Error de conexión: %1$s</string>
+
+    <!-- Formulario de curso -->
+    <string name="form_crear_titulo">Crear curso</string>
+    <string name="form_editar_titulo">Editar curso</string>
+    <string name="form_crear">Crear curso</string>
+    <string name="cursos_nuevo">Configurar y crear curso</string>
+    <string name="cursos_nuevo_ayuda">Completa los datos, modalidad, fechas de los tres cortes y horario en el formulario de configuración.</string>
+    <string name="form_guardar_cambios">Guardar cambios</string>
+    <string name="form_creado">Curso creado exitosamente</string>
+    <string name="form_actualizado">Curso actualizado</string>
+    <string name="form_finalizado_bloqueado">El curso está finalizado y ya no se puede modificar</string>
+    <string name="form_imagen_error">No se pudo leer la imagen</string>
+    <string name="form_error_carga">No se pudo cargar el curso: %1$s</string>
+    <string name="form_reintentar">Reintentar</string>
+    <string name="form_error_guardar_titulo">No se pudo guardar</string>
+    <string name="form_parcial">Ya se guardó: %1$s.\n\nFalló «%2$s»: %3$s\n\nCorrige el problema y vuelve a guardar; lo que ya se guardó no se repite.</string>
+
+    <string name="sec_datos">Datos generales</string>
+    <string name="sec_modalidad">Modalidad y ubicación</string>
+    <string name="sec_cortes">Cortes académicos</string>
+    <string name="sec_tematicas">Temáticas</string>
+    <string name="sec_horario">Horario semanal</string>
+
+    <string name="hint_nombre">Nombre del curso</string>
+    <string name="hint_descripcion">Descripción</string>
+    <string name="btn_imagen">Seleccionar imagen del curso</string>
+    <string name="desc_imagen_curso">Imagen del curso</string>
+    <string name="hint_codigo">Código (opcional, p. ej. MAT-101)</string>
+    <string name="hint_semestre">Semestre (AAAA-1 o AAAA-2)</string>
+    <string name="hint_nota_minima">Nota mínima para aprobar (mayor que 0 y hasta 5; por defecto 3.0)</string>
+    <string name="hint_cupo">Cupo máximo (vacío = sin límite)</string>
+    <string name="estado_inicial">Estado inicial</string>
+    <string name="estado_borrador">Borrador (solo lo ves tú)</string>
+    <string name="estado_abierto">Abierto a inscripciones</string>
+
+    <string name="modalidad_virtual">Virtual</string>
+    <string name="modalidad_presencial">Presencial</string>
+    <string name="modalidad_hibrida">Híbrida</string>
+    <string name="hint_enlace">Enlace virtual (opcional, http o https)</string>
+    <string name="ubicacion_titulo">Ubicación (obligatoria)</string>
+    <string name="hint_lugar">Nombre del lugar (p. ej. Edificio B, salón 204)</string>
+    <string name="ubicacion_ayuda">Toca el mapa para colocar el marcador.</string>
+    <string name="ubicacion_sin_punto">Aún no has elegido un punto en el mapa.</string>
+    <string name="ubicacion_coords">Latitud %1$s, longitud %2$s</string>
+    <string name="mapa_sin_conexion">Sin conexión a internet: no se puede mostrar el mapa.\nToca para reintentar.</string>
+    <string name="mapa_error_carga">No se pudo cargar el mapa.\nToca para reintentar.</string>
+
+    <string name="cortes_ayuda">Define las fechas de inicio y fin con los selectores de calendario. Deben ser exactamente 3 cortes, sin traslaparse, y sus porcentajes deben sumar 100.</string>
+    <string name="corte_titulo">Corte %1$d</string>
+    <string name="corte_elegir_inicio">Fecha de inicio</string>
+    <string name="corte_elegir_fin">Fecha de fin</string>
+    <string name="corte_inicio_fmt">Inicio: %1$s</string>
+    <string name="corte_fin_fmt">Fin: %1$s</string>
+    <string name="corte_porcentaje_hint">Porcentaje (%%)</string>
+    <string name="cortes_suma">Suma de porcentajes: %1$s %%</string>
+
+    <string name="hint_tematica">Nueva temática</string>
+    <string name="btn_agregar">Agregar</string>
+    <string name="btn_quitar">Quitar</string>
+    <string name="tematica_cortes">Cortes:</string>
+    <string name="tematicas_vacio">Aún no hay temáticas (son opcionales).</string>
+
+    <string name="horario_dia">Día</string>
+    <string name="horario_elegir_inicio">Hora de inicio</string>
+    <string name="horario_elegir_fin">Hora de fin</string>
+    <string name="horario_inicio_fmt">Inicio: %1$s</string>
+    <string name="horario_fin_fmt">Fin: %1$s</string>
+    <string name="hint_salon">Salón (opcional)</string>
+    <string name="horario_item">%1$s  %2$s – %3$s</string>
+    <string name="horario_item_salon"> · %1$s</string>
+    <string name="horarios_vacio">Aún no hay franjas de horario.</string>
+
+    <!-- Pasos del guardado de edicion -->
+    <string name="paso_datos">datos generales</string>
+    <string name="paso_cortes">cortes</string>
+    <string name="paso_horarios">horario</string>
+    <string name="paso_tematica_eliminar">eliminar temática «%1$s»</string>
+    <string name="paso_tematica_actualizar">actualizar temática «%1$s»</string>
+    <string name="paso_tematica_crear">crear temática «%1$s»</string>
+
+    <!-- Validaciones (espejo del backend) -->
+    <string name="val_nombre">El nombre debe tener entre 3 y 120 caracteres</string>
+    <string name="val_descripcion">La descripción es obligatoria</string>
+    <string name="val_semestre">El semestre debe tener formato AAAA-1 o AAAA-2 (por ejemplo 2026-2)</string>
+    <string name="val_codigo">El código debe tener de 2 a 20 caracteres (letras, números, guion o guion bajo)</string>
+    <string name="val_nota">La nota mínima debe ser mayor a 0 y máximo 5 (máx. 2 decimales)</string>
+    <string name="val_cupo">El cupo máximo debe ser un entero entre 1 y 5000 (o vacío para sin límite)</string>
+    <string name="val_ubic_nombre">El nombre del lugar es obligatorio para cursos presenciales o híbridos (3-150 caracteres)</string>
+    <string name="val_ubic_punto">Toca el mapa para elegir la ubicación del curso</string>
+    <string name="val_enlace">El enlace virtual debe ser una URL http(s) válida</string>
+    <string name="val_cortes_tres">El curso debe tener exactamente 3 cortes</string>
+    <string name="val_corte_fechas">Corte %1$d: elige la fecha de inicio y la de fin</string>
+    <string name="val_corte_fin_antes">Corte %1$d: la fecha de fin no puede ser anterior a la de inicio</string>
+    <string name="val_corte_porcentaje">Corte %1$d: el porcentaje debe ser un número entre 0 y 100 (máx. 2 decimales)</string>
+    <string name="val_corte_traslape">El corte %1$d debe empezar después de que termine el corte %2$d</string>
+    <string name="val_cortes_suma">Los porcentajes de los cortes deben sumar 100 (actualmente suman %1$s)</string>
+    <string name="val_tematicas_max">Máximo %1$d temáticas</string>
+    <string name="val_tematica_nombre">El nombre de la temática debe tener entre 2 y 120 caracteres</string>
+    <string name="val_tematica_repetida">La temática «%1$s» está repetida</string>
+    <string name="val_horario_horas">Elige la hora de inicio y la de fin</string>
+    <string name="val_horarios_max">El horario admite máximo %1$d franjas</string>
+    <string name="val_horario_dia">Horario %1$d: el día debe ir de lunes a domingo</string>
+    <string name="val_horario_hora">Horario %1$d: las horas deben tener formato HH:MM (24 h)</string>
+    <string name="val_horario_orden">Horario %1$d: la hora de fin debe ser posterior a la de inicio</string>
+    <string name="val_horario_salon">Horario %1$d: el salón admite máximo 60 caracteres</string>
+    <string name="val_horario_traslape">Los horarios %1$d y %2$d se traslapan el %3$s</string>
+
+    <string-array name="dias_semana">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miércoles</item>
+        <item>Jueves</item>
+        <item>Viernes</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
+</resources>

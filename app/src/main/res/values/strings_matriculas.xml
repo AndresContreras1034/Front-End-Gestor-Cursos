@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Docente: MatriculasActivity -->
+    <string name="matr_titulo">Matrículas</string>
+    <string name="matr_resumen_fmt">Inscritos: %1$d · %2$s</string>
+    <string name="matr_cupos_fmt">Cupos disponibles: %1$s de %2$s</string>
+    <string name="matr_cupos_sin_limite">Sin límite de cupos</string>
+    <string name="matr_curso_finalizado">El curso está finalizado: solo consulta.</string>
+
+    <string name="matr_matricular_titulo">Matricular estudiante</string>
+    <string name="matr_ref_email">Email</string>
+    <string name="matr_ref_cedula">Cédula</string>
+    <string name="matr_ref_id">ID</string>
+    <string name="matr_hint_email">Correo del estudiante</string>
+    <string name="matr_hint_cedula">Cédula del estudiante</string>
+    <string name="matr_hint_id">ID del estudiante</string>
+    <string name="matr_btn_matricular">Matricular</string>
+    <string name="matr_matriculado">Estudiante matriculado</string>
+    <string name="matr_error_referencia_vacia">Escribe el correo, la cédula o el ID</string>
+    <string name="matr_error_id">El ID debe ser un número</string>
+
+    <string name="matr_lote_titulo">Matrícula en lote</string>
+    <string name="matr_lote_hint">Pega correos separados por coma, espacio o salto de línea (máx. 200)</string>
+    <string name="matr_btn_lote">Matricular lote</string>
+    <string name="matr_lote_vacio">Pega al menos un correo</string>
+    <string name="matr_lote_max_fmt">Máximo %1$d estudiantes por lote</string>
+    <string name="matr_lote_resultado_titulo">Resultado de la matrícula</string>
+    <string name="matr_lote_totales_fmt">Matriculados: %1$d\nOmitidos: %2$d</string>
+    <string name="matr_lote_omitidos_titulo">Omitidos:</string>
+    <string name="matr_lote_omitido_fmt">• %1$s → %2$s</string>
+
+    <string name="matr_inscritos_titulo">Estudiantes inscritos</string>
+    <string name="matr_inscritos_vacio">Aún no hay estudiantes inscritos.</string>
+    <string name="matr_espera_titulo">Lista de espera</string>
+    <string name="matr_espera_vacia">No hay estudiantes en la lista de espera.</string>
+    <string name="matr_espera_item_fmt">#%1$d  %2$s</string>
+
+    <string name="matr_retirar">Retirar</string>
+    <string name="matr_retirar_titulo">Retirar estudiante</string>
+    <string name="matr_retirar_msg_fmt">¿Retirar a %1$s del curso? Si hay lista de espera, entrará el primero de la fila.</string>
+    <string name="matr_retirado">Estudiante retirado</string>
+    <string name="matr_promovidos_fmt">Estudiante retirado.\nEntró desde la lista de espera: %1$s</string>
+    <string name="matr_cerrar">Cerrar</string>
+    <string name="matr_reintentar">Reintentar</string>
+    <string name="matr_cancelar">Cancelar</string>
+    <string name="matr_atras">← Atrás</string>
+    <string name="matr_estudiante_generico">Estudiante</string>
+
+    <!-- Estudiante: CursoDisponiblesActivity -->
+    <string name="disp_cargando">Cargando cursos…</string>
+    <string name="disp_vacio">No hay cursos disponibles.</string>
+    <string name="disp_reintentar">Reintentar</string>
+    <string name="disp_docente_fmt">Docente: %1$s</string>
+    <string name="disp_docente_nd">No disponible</string>
+    <string name="disp_estado_fmt">Estado: %1$s</string>
+    <string name="disp_cupos_fmt">Cupos disponibles: %1$s de %2$s</string>
+    <string name="disp_cupos_sin_limite">Sin límite de cupos</string>
+    <string name="disp_inscribirme">Inscribirme</string>
+    <string name="disp_inscrito">Inscrito</string>
+    <string name="disp_no_disponible">Inscripción no disponible</string>
+    <string name="disp_sin_cupos">Sin cupos</string>
+    <string name="disp_unirme_espera">Unirme a la lista de espera</string>
+    <string name="disp_salir_espera">Salir de la lista de espera</string>
+    <string name="disp_posicion_fmt">Estás en la lista de espera. Posición: %1$d</string>
+    <string name="disp_inscripcion_ok">Inscripción exitosa</string>
+    <string name="disp_sin_sesion">No hay una sesión activa</string>
+</resources>

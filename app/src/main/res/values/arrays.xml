@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="opciones_estudiante">
+        <item>Cursos disponibles</item>
+        <item>Mis cursos</item>
+        <item>Calendario</item>
+        <item>Ver perfil</item>
+    </string-array>
+
+    <!-- Valores exactos que acepta el backend en familiar.parentesco -->
+    <string-array name="parentescos">
+        <item>padre</item>
+        <item>madre</item>
+        <item>acudiente</item>
+        <item>hermano</item>
+        <item>abuelo</item>
+        <item>tio</item>
+        <item>conyuge</item>
+        <item>otro</item>
+    </string-array>
+</resources>

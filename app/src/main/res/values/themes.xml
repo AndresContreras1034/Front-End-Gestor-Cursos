@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Backendcursos" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.Backendcursos" parent="Base.Theme.Backendcursos" />
+
+    <style name="Theme.Backendcursos.Evaluaciones" parent="Theme.Backendcursos">
+        <item name="colorPrimary">#B3261E</item>
+        <item name="colorSecondary">#8E0000</item>
+        <item name="colorControlActivated">#B3261E</item>
+    </style>
+</resources>

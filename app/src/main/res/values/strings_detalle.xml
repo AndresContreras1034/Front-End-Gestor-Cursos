@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Detalle del curso -->
+    <string name="detalle_atras">← Atrás</string>
+    <string name="detalle_img_desc">Imagen del curso</string>
+    <string name="detalle_reintentar">Reintentar</string>
+    <string name="detalle_cancelar">Cancelar</string>
+    <string name="detalle_confirmar">Confirmar</string>
+    <string name="detalle_calendario">Ver calendario del curso</string>
+    <string name="detalle_recursos">Recursos</string>
+    <string name="detalle_cronograma">Cronograma de actividades</string>
+    <string name="detalle_publicar">Publicar tarea / actividad</string>
+
+    <string name="detalle_estado_borrador">Borrador</string>
+    <string name="detalle_estado_abierto">Abierto</string>
+    <string name="detalle_estado_en_curso">En curso</string>
+    <string name="detalle_estado_finalizado">Finalizado</string>
+    <string name="detalle_estado_desconocido">—</string>
+
+    <string name="detalle_modalidad_virtual">Virtual</string>
+    <string name="detalle_modalidad_presencial">Presencial</string>
+    <string name="detalle_modalidad_hibrida">Híbrida</string>
+
+    <string name="detalle_semestre_fmt">Semestre: %1$s</string>
+    <string name="detalle_codigo_fmt">Código: %1$s</string>
+    <string name="detalle_cupos_fmt">Cupos disponibles: %1$s de %2$s</string>
+    <string name="detalle_cupos_sin_limite">Cupos: Sin límite</string>
+    <string name="detalle_ubicacion_fmt">Ubicación: %1$s</string>
+    <string name="detalle_abrir_enlace">Abrir enlace virtual</string>
+    <string name="detalle_enlace_sin_app">No hay una aplicación para abrir el enlace</string>
+
+    <string name="detalle_titulo_horario">Horario semanal</string>
+    <string name="detalle_sin_horario">Sin horario definido</string>
+    <string name="detalle_horario_fmt">%1$s %2$s – %3$s</string>
+    <string name="detalle_horario_salon_fmt">%1$s %2$s – %3$s · %4$s</string>
+
+    <string name="detalle_titulo_cortes">Cortes</string>
+    <string name="detalle_sin_cortes">Este curso no tiene cortes configurados</string>
+    <string name="detalle_corte_titulo_fmt">Corte %1$s · %2$s%%</string>
+    <string name="detalle_fechas_fmt">%1$s – %2$s</string>
+    <string name="detalle_tematicas_fmt">Temáticas: %1$s</string>
+    <string name="detalle_sin_tematicas">Sin temáticas asignadas</string>
+
+    <string name="detalle_accion_abrir">Abrir inscripciones</string>
+    <string name="detalle_accion_iniciar">Iniciar curso</string>
+    <string name="detalle_accion_finalizar">Finalizar curso</string>
+    <string name="detalle_editar_organizacion">Editar organización</string>
+    <string name="detalle_ver_matriculas">Ver matrículas</string>
+
+    <string name="detalle_confirm_titulo">Cambiar estado del curso</string>
+    <string name="detalle_confirm_abrir_msg">El curso pasará a \"Abierto\" y los estudiantes podrán inscribirse.</string>
+    <string name="detalle_confirm_iniciar_msg">El curso pasará a \"En curso\".</string>
+    <string name="detalle_confirm_finalizar_msg">Finalizar es irreversible. Las inscripciones activas pasarán a completadas, se cancelará la lista de espera y se cerrarán las actividades. ¿Continuar?</string>
+    <string name="detalle_estado_actualizado">Estado del curso actualizado</string>
+
+    <string name="detalle_tab_contenido">Contenido</string>
+    <string name="detalle_tab_gpa">GPA</string>
+    <string name="detalle_gpa_pronto">Aquí se mostrará tu GPA.</string>
+
+</resources>
