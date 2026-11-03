@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <Button
+            android:id="@+id/btnAtras"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/detalle_atras"
+            android:textColor="#8E0000"
+            android:textStyle="bold"
+            android:backgroundTint="#FFEBEE" />
+
+        <TextView
+            android:id="@+id/tvNombreCurso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#8E0000"
+            android:layout_marginTop="20dp" />
+
+        <ImageView
+            android:id="@+id/ivImagenCursoDetalle"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:layout_marginTop="16dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:contentDescription="@string/detalle_img_desc" />
+
+        <!-- Estado de carga -->
+        <ProgressBar
+            android:id="@+id/progresoCurso"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#C62828"
+            android:visibility="gone" />
+
+        <!-- Estado de error -->
+        <LinearLayout
+            android:id="@+id/layoutErrorCurso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvErrorCurso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#C62828"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnReintentarCurso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/detalle_reintentar"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#C62828"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- Información del curso (estado, cupos, mapa, horario, cortes) -->
+        <com.example.backendcursos.views.CursoInfoView
+            android:id="@+id/infoCurso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone" />
+
+        <!-- Acciones del docente -->
+        <LinearLayout
+            android:id="@+id/layoutAccionesDocente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnCambiarEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#C62828"
+                android:minHeight="52dp" />
+
+            <Button
+                android:id="@+id/btnEditarOrganizacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/detalle_editar_organizacion"
+                android:textColor="#8E0000"
+                android:textStyle="bold"
+                android:backgroundTint="#FFEBEE"
+                android:layout_marginTop="6dp"
+                android:minHeight="50dp" />
+
+            <Button
+                android:id="@+id/btnVerMatriculas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/detalle_ver_matriculas"
+                android:textColor="#8E0000"
+                android:textStyle="bold"
+                android:backgroundTint="#FFEBEE"
+                android:layout_marginTop="6dp"
+                android:minHeight="50dp" />
+
+            <Button
+                android:id="@+id/btnGestionarEvaluaciones"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Evaluaciones"
+                android:textColor="#8E0000"
+                android:textStyle="bold"
+                android:backgroundTint="#FFEBEE"
+                android:layout_marginTop="6dp"
+                android:minHeight="50dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnCalendarioCurso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/detalle_calendario"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#C62828"
+            android:layout_marginTop="12dp"
+            android:minHeight="52dp" />
+
+        <Button
+            android:id="@+id/btnComplementosCurso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Evaluaciones"
+            android:textColor="#8E0000"
+            android:textStyle="bold"
+            android:backgroundTint="#FFEBEE"
+            android:layout_marginTop="8dp"
+            android:minHeight="50dp" />
+
+        <!-- Pestañas del estudiante: Contenido y GPA -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabsEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:visibility="gone"
+            app:tabIndicatorColor="#C62828"
+            app:tabSelectedTextColor="#8E0000"
+            app:tabTextColor="#757575" />
+
+        <!-- Pestaña Contenido (docente: siempre visible) -->
+        <LinearLayout
+            android:id="@+id/layoutPestanaContenido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- HU-009 / HU-010: recursos -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/detalle_recursos"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:textColor="#8E0000"
+                android:layout_marginTop="28dp" />
+
+            <View
+                android:layout_width="50dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="6dp"
+                android:background="#C62828" />
+
+            <TextView
+                android:id="@+id/tvMensajeRecursos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginTop="12dp" />
+
+            <ListView
+                android:id="@+id/list_recursos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
+
+            <!-- HU-011 / HU-012: actividades (cronograma) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/detalle_cronograma"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:textColor="#8E0000"
+                android:layout_marginTop="28dp" />
+
+            <View
+                android:layout_width="50dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="6dp"
+                android:background="#C62828" />
+
+            <Button
+                android:id="@+id/btnCrearActividad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/detalle_publicar"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#C62828"
+                android:visibility="gone"
+                android:layout_marginTop="12dp"
+                android:minHeight="52dp" />
+
+            <LinearLayout
+                android:id="@+id/layoutActividades"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+
+        <!-- Pestaña GPA -->
+        <LinearLayout
+            android:id="@+id/layoutPestanaGpa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <com.example.backendcursos.views.GpaView
+                android:id="@+id/gpaView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

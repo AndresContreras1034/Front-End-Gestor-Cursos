@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<!-- Solo Leaflet (unpkg) y los tiles de OpenStreetMap. Nada mas. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src https://unpkg.com 'unsafe-inline'; style-src https://unpkg.com 'unsafe-inline'; img-src https://unpkg.com https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org data:;">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""
+        onerror="avisar('onErrorCarga')"></script>
+<style>
+  html, body, #mapa { height: 100%; margin: 0; padding: 0; }
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+<script>
+  var mapa = null, marcador = null, soloLectura = false, tilesOk = 0, tilesError = 0;
+
+  function avisar(metodo) {
+    try { AndroidMapa[metodo](); } catch (e) {}
+  }
+
+  function colocar(lat, lng, centrar) {
+    if (!mapa) return;
+    if (marcador) { marcador.setLatLng([lat, lng]); }
+    else { marcador = L.marker([lat, lng]).addTo(mapa); }
+    if (centrar) { mapa.setView([lat, lng], Math.max(mapa.getZoom(), 16)); }
+  }
+
+  function quitarMarcador() {
+    if (marcador) { mapa.removeLayer(marcador); marcador = null; }
+  }
+
+  function setSoloLectura(valor) { soloLectura = valor; }
+
+  function iniciar() {
+    if (typeof L === 'undefined') { avisar('onErrorCarga'); return; }
+
+    mapa = L.map('mapa').setView([4.65, -74.08], 12);   // Bogota por defecto
+
+    var capa = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(mapa);
+
+    capa.on('tileload', function () { tilesOk++; });
+    capa.on('tileerror', function () { tilesError++; });
+    setTimeout(function () {
+      if (tilesOk === 0 && tilesError > 0) { avisar('onSinConexion'); }
+    }, 6000);
+
+    mapa.on('click', function (e) {
+      if (soloLectura) return;
+      colocar(e.latlng.lat, e.latlng.lng, false);
+      try { AndroidMapa.onUbicacionSeleccionada(e.latlng.lat, e.latlng.lng); } catch (x) {}
+    });
+
+    // El WebView puede estar dentro de una seccion colapsada: recalcular tamano al mostrarse.
+    window.addEventListener('resize', function () { if (mapa) mapa.invalidateSize(); });
+
+    avisar('onMapaListo');
+  }
+
+  window.addEventListener('load', iniciar);
+</script>
+</body>
+</html>
