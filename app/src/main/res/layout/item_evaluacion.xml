@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="#FFFFFF"
+    android:elevation="2dp"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/tvEvaluacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="4dp"
+        android:textColor="#292D33"
+        android:textSize="16sp" />
+
+    <LinearLayout
+        android:id="@+id/accionesEvaluacionDocente"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnVerEvaluacion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FCE8E8"
+            android:layout_weight="1"
+            android:text="Ver evaluación"
+            android:textColor="#8E0000"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnEditarEvaluacion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#B3261E"
+            android:layout_weight="1"
+            android:text="Editar"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

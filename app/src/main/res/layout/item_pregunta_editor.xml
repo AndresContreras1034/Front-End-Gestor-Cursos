@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    android:backgroundTint="#FFFFFF"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="1dp"
+    app:strokeColor="#DADCE0"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvNumeroPreguntaEditor"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Pregunta 1"
+                android:textColor="#8E0000"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnQuitarPreguntaEditor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#FCE8E8"
+                android:text="Quitar"
+                android:textColor="#8E0000"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etEnunciadoPreguntaEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="top"
+            android:hint="Escribe la pregunta"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="2"
+            android:textColor="#292D33"
+            android:textSize="17sp" />
+
+        <EditText
+            android:id="@+id/etPuntajePreguntaEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Puntaje"
+            android:inputType="numberDecimal"
+            android:text="1"
+            android:textColor="#292D33" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Respuestas · marca las correctas"
+            android:textColor="#5E6673"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:id="@+id/layoutRespuestasEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <Button
+            android:id="@+id/btnAgregarRespuestaEditor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FCE8E8"
+            android:text="+ Agregar respuesta"
+            android:textColor="#8E0000"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/etExplicacionPreguntaEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:hint="Explicación (opcional)"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="2"
+            android:textColor="#4B5058" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
