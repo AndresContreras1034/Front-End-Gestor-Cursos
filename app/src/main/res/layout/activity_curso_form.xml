@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <ScrollView
+        android:id="@+id/scrollForm"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <Button
+                android:id="@+id/btnAtras"
+                style="@style/CursoBotonSecundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="0dp"
+                android:text="@string/atras" />
+
+            <TextView
+                android:id="@+id/tvTituloForm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/form_crear_titulo"
+                android:textColor="#8E0000"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="60dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="8dp"
+                android:background="#C62828" />
+
+            <!-- 1. Datos generales -->
+            <TextView
+                android:id="@+id/headerDatos"
+                style="@style/CursoSeccionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" />
+
+            <LinearLayout
+                android:id="@+id/contenidoDatos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <EditText
+                    android:id="@+id/etNombre"
+                    style="@style/CursoCampo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/hint_nombre"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences" />
+
+                <EditText
+                    android:id="@+id/etDescripcion"
+                    style="@style/CursoCampo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="top"
+                    android:hint="@string/hint_descripcion"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="3" />
+
+                <ImageView
+                    android:id="@+id/ivImagen"
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp"
+                    android:layout_marginTop="12dp"
+                    android:background="#FFEBEE"
+                    android:contentDescription="@string/desc_imagen_curso"
+                    android:scaleType="centerCrop" />
+
+                <Button
+                    android:id="@+id/btnImagen"
+                    style="@style/CursoBotonSecundario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/btn_imagen" />
+
+                <EditText
+                    android:id="@+id/etCodigo"
+                    style="@style/CursoCampo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/hint_codigo"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapCharacters" />
+
+                <EditText
+                    android:id="@+id/etSemestre"
+                    style="@style/CursoCampo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_semestre"
+                    android:importantForAutofill="no"
+                    android:inputType="text" />
+
+                <EditText
+                    android:id="@+id/etNotaMinima"
+                    style="@style/CursoCampo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_nota_minima"
+                    android:importantForAutofill="no"
+                    android:inputType="numberDecimal" />
+
+                <EditText
+                    android:id="@+id/etCupo"
+                    style="@style/CursoCampo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_cupo"
+                    android:importantForAutofill="no"
+                    android:inputType="number" />
+
+                <LinearLayout
+                    android:id="@+id/layoutEstadoInicial"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/estado_inicial"
+                        android:textColor="#212121"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgEstado"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rbBorrador"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/estado_borrador" />
+
+                        <RadioButton
+                            android:id="@+id/rbAbierto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/estado_abierto" />
+                    </RadioGroup>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 2. Modalidad y ubicacion -->
+            <TextView
+                android:id="@+id/headerModalidad"
+                style="@style/CursoSeccionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+
+            <LinearLayout
+                android:id="@+id/contenidoModalidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioGroup
+                    android:id="@+id/rgModalidad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbVirtual"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/modalidad_virtual" />
+
+                    <RadioButton
+                        android:id="@+id/rbPresencial"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/modalidad_presencial" />
+
+                    <RadioButton
+                        android:id="@+id/rbHibrida"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/modalidad_hibrida" />
+                </RadioGroup>
+
+                <EditText
+                    android:id="@+id/etEnlace"
+                    style="@style/CursoCampo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_enlace"
+                    android:importantForAutofill="no"
+                    android:inputType="textUri" />
+
+                <LinearLayout
+                    android:id="@+id/layoutUbicacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/ubicacion_titulo"
+                        android:textColor="#212121"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etLugar"
+                        style="@style/CursoCampo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_lugar"
+                        android:importantForAutofill="no"
+                        android:inputType="textCapSentences" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ubicacion_ayuda"
+                        android:textColor="#757575"
+                        android:textSize="13sp" />
+
+                    <com.example.backendcursos.views.MapaUbicacionView
+                        android:id="@+id/mapaUbicacion"
+                        android:layout_width="match_parent"
+                        android:layout_height="280dp"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/tvCoordenadas"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/ubicacion_sin_punto"
+                        android:textColor="#757575"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 3. Cortes -->
+            <TextView
+                android:id="@+id/headerCortes"
+                style="@style/CursoSeccionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+
+            <LinearLayout
+                android:id="@+id/contenidoCortes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/cortes_ayuda"
+                    android:textColor="#757575"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:id="@+id/layoutCortes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/tvSumaPorcentajes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 4. Tematicas -->
+            <TextView
+                android:id="@+id/headerTematicas"
+                style="@style/CursoSeccionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+
+            <LinearLayout
+                android:id="@+id/contenidoTematicas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <EditText
+                        android:id="@+id/etNuevaTematica"
+                        style="@style/CursoCampo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="@string/hint_tematica"
+                        android:importantForAutofill="no"
+                        android:inputType="textCapSentences" />
+
+                    <Button
+                        android:id="@+id/btnAgregarTematica"
+                        style="@style/CursoBotonSecundario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/btn_agregar" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvTematicasVacio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/tematicas_vacio"
+                    android:textColor="#757575" />
+
+                <LinearLayout
+                    android:id="@+id/layoutTematicas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- 5. Horario -->
+            <TextView
+                android:id="@+id/headerHorario"
+                style="@style/CursoSeccionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+
+            <LinearLayout
+                android:id="@+id/contenidoHorario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <Spinner
+                    android:id="@+id/spDia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="48dp"
+                    android:contentDescription="@string/horario_dia" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnHoraInicio"
+                        style="@style/CursoBotonSecundario"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:text="@string/horario_elegir_inicio" />
+
+                    <Button
+                        android:id="@+id/btnHoraFin"
+                        style="@style/CursoBotonSecundario"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:text="@string/horario_elegir_fin" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/etSalon"
+                    style="@style/CursoCampo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_salon"
+                    android:importantForAutofill="no"
+                    android:inputType="text" />
+
+                <Button
+                    android:id="@+id/btnAgregarHorario"
+                    style="@style/CursoBotonSecundario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_agregar" />
+
+                <TextView
+                    android:id="@+id/tvHorariosVacio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/horarios_vacio"
+                    android:textColor="#757575" />
+
+                <LinearLayout
+                    android:id="@+id/layoutHorarios"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnGuardar"
+                style="@style/CursoBotonPrimario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/form_crear" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Error de carga (modo edicion) -->
+    <LinearLayout
+        android:id="@+id/layoutError"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FFFFFF"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="#8E0000"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnReintentar"
+            style="@style/CursoBotonPrimario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/form_reintentar" />
+
+        <Button
+            android:id="@+id/btnVolverError"
+            style="@style/CursoBotonSecundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/atras" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progreso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+</FrameLayout>
