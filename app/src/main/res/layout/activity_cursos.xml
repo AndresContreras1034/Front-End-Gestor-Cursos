@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <Button
+            android:id="@+id/btnAtras"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Atrás"
+            android:textColor="#8E0000"
+            android:textStyle="bold"
+            android:backgroundTint="#FFEBEE" />
+
+        <TextView
+            android:id="@+id/tvTituloCursos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Administrar cursos"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#8E0000"
+            android:layout_marginTop="20dp" />
+
+        <View
+            android:layout_width="60dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="8dp"
+            android:background="#C62828" />
+
+        <Button
+            android:id="@+id/btnNuevoCurso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#C62828"
+            android:text="@string/cursos_nuevo"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvAyudaNuevoCurso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/cursos_nuevo_ayuda"
+            android:textColor="#616161"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <!-- Formulario crear / editar curso -->
+        <LinearLayout
+            android:id="@+id/layoutFormularioCurso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/etNombreCurso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nombre del curso"
+                android:textColor="#212121"
+                android:textColorHint="#757575"
+                android:padding="14dp"
+                android:layout_marginTop="20dp" />
+
+            <EditText
+                android:id="@+id/etDescripcionCurso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Descripción"
+                android:textColor="#212121"
+                android:textColorHint="#757575"
+                android:minLines="3"
+                android:gravity="top"
+                android:padding="14dp"
+                android:layout_marginTop="10dp" />
+
+            <ImageView
+                android:id="@+id/ivImagenCurso"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginTop="16dp"
+                android:scaleType="centerCrop"
+                android:background="#FFEBEE"
+                android:contentDescription="Imagen del curso" />
+
+            <Button
+                android:id="@+id/btnSeleccionarImagenCurso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Seleccionar imagen del curso"
+                android:textColor="#8E0000"
+                android:textStyle="bold"
+                android:backgroundTint="#FFEBEE"
+                android:layout_marginTop="8dp"
+                android:minHeight="50dp" />
+
+            <Button
+                android:id="@+id/btnCrearCurso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Crear curso"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#C62828"
+                android:layout_marginTop="16dp"
+                android:minHeight="52dp" />
+
+            <Button
+                android:id="@+id/btnCancelarEdicion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cancelar edición"
+                android:textColor="#8E0000"
+                android:textStyle="bold"
+                android:backgroundTint="#FFEBEE"
+                android:visibility="gone"
+                android:layout_marginTop="6dp"
+                android:minHeight="50dp" />
+
+            <Button
+                android:id="@+id/btnGuardarSqlite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Guardar en SQLite local"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#C62828"
+                android:layout_marginTop="16dp"
+                android:minHeight="52dp" />
+
+            <Button
+                android:id="@+id/btnConsultarSqlite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Consultar SQLite local"
+                android:textColor="#8E0000"
+                android:textStyle="bold"
+                android:backgroundTint="#FFEBEE"
+                android:layout_marginTop="6dp"
+                android:minHeight="50dp" />
+
+        </LinearLayout>
+
+        <!-- Lista de cursos del docente -->
+        <LinearLayout
+            android:id="@+id/layoutListaCursos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mis cursos"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:textColor="#8E0000"
+                android:layout_marginTop="24dp" />
+
+            <View
+                android:layout_width="50dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="6dp"
+                android:background="#C62828" />
+
+            <LinearLayout
+                android:id="@+id/layoutMisCursos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

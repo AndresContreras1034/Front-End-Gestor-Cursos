@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Panel del estudiante"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#8E0000" />
+
+    <View
+        android:layout_width="60dp"
+        android:layout_height="4dp"
+        android:layout_marginTop="8dp"
+        android:background="#C62828" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Consulta tus cursos, calendario y perfil"
+        android:textSize="15sp"
+        android:textColor="#616161"
+        android:layout_marginTop="10dp" />
+
+    <ListView
+        android:id="@+id/list_opciones_estudiante"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/opciones_estudiante"
+        android:layout_marginTop="20dp" />
+
+    <Button
+        android:id="@+id/btnMisCalificaciones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/cal_titulo"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#C62828"
+        android:layout_marginTop="12dp"
+        android:minHeight="52dp" />
+
+    <Button
+        android:id="@+id/btnCerrarSesion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cerrar sesión"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#8E0000"
+        android:layout_marginTop="20dp"
+        android:minHeight="52dp" />
+
+</LinearLayout>
