@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <Button
+            android:id="@+id/btnAtras"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Atrás"
+            android:textColor="#8E0000"
+            android:textStyle="bold"
+            android:backgroundTint="#FFEBEE" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Crear cuenta"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#8E0000"
+            android:layout_marginTop="20dp" />
+
+        <View
+            android:layout_width="60dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="8dp"
+            android:background="#C62828" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Completa tus datos para registrarte"
+            android:textSize="15sp"
+            android:textColor="#616161"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ===== Datos de la cuenta ===== -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Datos de la cuenta"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#8E0000" />
+
+        <EditText
+            android:id="@+id/etNombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre"
+            android:inputType="textPersonName|textCapWords"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:padding="14dp"
+            android:layout_marginTop="12dp" />
+
+        <EditText
+            android:id="@+id/etApellido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Apellido"
+            android:inputType="textPersonName|textCapWords"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:padding="14dp"
+            android:layout_marginTop="10dp" />
+
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Email"
+            android:inputType="textEmailAddress"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:padding="14dp"
+            android:layout_marginTop="10dp" />
+
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Contraseña"
+            android:inputType="textPassword"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:padding="14dp"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mínimo 8 caracteres, con mayúscula, minúscula y número"
+            android:textSize="12sp"
+            android:textColor="#616161"
+            android:layout_marginTop="5dp" />
+
+        <EditText
+            android:id="@+id/etFechaNacimiento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Fecha de nacimiento (AAAA-MM-DD)"
+            android:inputType="text"
+            android:maxLength="10"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:padding="14dp"
+            android:layout_marginTop="10dp" />
+
+        <!-- ===== Género ===== -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Género"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#8E0000"
+            android:layout_marginTop="24dp" />
+
+        <RadioGroup
+            android:id="@+id/rgGenero"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="6dp">
+
+            <RadioButton
+                android:id="@+id/rbMasculino"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Masculino" />
+
+            <RadioButton
+                android:id="@+id/rbFemenino"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Femenino" />
+
+            <RadioButton
+                android:id="@+id/rbGeneroOtro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Otro" />
+
+            <RadioButton
+                android:id="@+id/rbPrefieroNoDecir"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Prefiero no decirlo" />
+
+        </RadioGroup>
+
+        <!-- ===== Rol ===== -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rol"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#8E0000"
+            android:layout_marginTop="20dp" />
+
+        <RadioGroup
+            android:id="@+id/rgRol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp">
+
+            <RadioButton
+                android:id="@+id/rbEstudiante"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Estudiante" />
+
+            <RadioButton
+                android:id="@+id/rbDocente"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Docente"
+                android:layout_marginStart="16dp" />
+
+        </RadioGroup>
+
+        <!-- ===== Opcionales ===== -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Información adicional"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#8E0000"
+            android:layout_marginTop="24dp" />
+
+        <EditText
+            android:id="@+id/etTelefono"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Teléfono (opcional, 7 a 15 dígitos)"
+            android:inputType="phone"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:padding="14dp"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Documento (opcional: tipo y número van juntos)"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:layout_marginTop="18dp" />
+
+        <!-- Ninguno seleccionado = sin documento. Valores: CC, TI, CE, PASAPORTE -->
+        <RadioGroup
+            android:id="@+id/rgTipoDocumento"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp">
+
+            <RadioButton
+                android:id="@+id/rbCC"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CC" />
+
+            <RadioButton
+                android:id="@+id/rbTI"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TI" />
+
+            <RadioButton
+                android:id="@+id/rbCE"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CE" />
+
+            <RadioButton
+                android:id="@+id/rbPasaporte"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pasaporte" />
+
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/etCedula"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Número de documento (5 a 15 caracteres)"
+            android:inputType="text"
+            android:maxLength="15"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:padding="14dp"
+            android:layout_marginTop="4dp" />
+
+        <!-- ===== Familiar: se muestra solo si el usuario es menor de 18 años ===== -->
+
+        <LinearLayout
+            android:id="@+id/layoutFamiliar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_marginTop="20dp"
+            android:padding="16dp"
+            android:background="#FFEBEE">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Familiar o acudiente"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#8E0000" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Obligatorio para menores de 18 años"
+                android:textSize="13sp"
+                android:textColor="#616161"
+                android:layout_marginTop="4dp" />
+
+            <EditText
+                android:id="@+id/etFamiliarNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nombre completo del familiar"
+                android:inputType="textPersonName|textCapWords"
+                android:layout_marginTop="10dp" />
+
+            <Spinner
+                android:id="@+id/spParentesco"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:entries="@array/parentescos" />
+
+            <EditText
+                android:id="@+id/etFamiliarTelefono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Teléfono del familiar"
+                android:inputType="phone" />
+
+            <EditText
+                android:id="@+id/etFamiliarEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Correo del familiar (opcional)"
+                android:inputType="textEmailAddress" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnRegistrar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Registrarse"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#C62828"
+            android:layout_marginTop="24dp"
+            android:minHeight="54dp" />
+
+    </LinearLayout>
+</ScrollView>
