@@ -5,6 +5,7 @@ public class FormularioAsignacion {
     public int cursoId;
     public int formularioId;
     public Integer actividadId;
+    public Integer corteId;
     public String titulo;
     public String descripcion;
     public String fechaApertura;

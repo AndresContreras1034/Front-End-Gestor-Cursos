@@ -16,6 +16,7 @@ import android.view.Gravity;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
@@ -23,6 +24,7 @@ import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -46,6 +48,8 @@ import com.example.backendcursos.models.FormularioPublicarSolicitud;
 import com.example.backendcursos.models.FormularioResultado;
 import com.example.backendcursos.models.FormularioResultadosCurso;
 import com.example.backendcursos.models.FormularioSolicitud;
+import com.example.backendcursos.models.Corte;
+import com.example.backendcursos.models.Organizacion;
 import com.example.backendcursos.utils.ApiError;
 import com.example.backendcursos.utils.FechaUtils;
 import com.example.backendcursos.utils.SessionManager;
@@ -77,7 +81,10 @@ public class FormulariosActivity extends AppCompatActivity {
     private TextView textoTemporizador;
     private final ActivityResultLauncher<Intent> editorLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() != RESULT_OK || result.getData() == null) return;
+                if (result.getResultCode() != RESULT_OK || result.getData() == null) {
+                    cargarAsignacionesDocente();
+                    return;
+                }
                 Intent data = result.getData();
                 int id = data.getIntExtra(FormularioEditorActivity.RESULT_FORMULARIO_ID, 0);
                 boolean asignarDespues = data.getBooleanExtra(
@@ -803,7 +810,46 @@ public class FormulariosActivity extends AppCompatActivity {
     }
 
     private void asignarFormulario(Formulario formulario) {
+        Toast.makeText(this, "Cargando cortes del curso…", Toast.LENGTH_SHORT).show();
+        RetrofitClient.getApiService().obtenerOrganizacion(cursoId)
+                .enqueue(new Callback<Organizacion>() {
+                    @Override
+                    public void onResponse(Call<Organizacion> call, Response<Organizacion> response) {
+                        if (!response.isSuccessful() || response.body() == null) {
+                            mostrarError(response);
+                            return;
+                        }
+                        List<Corte> cortes = response.body().getCortes();
+                        if (cortes == null || cortes.isEmpty()) {
+                            new AlertDialog.Builder(FormulariosActivity.this)
+                                    .setTitle("No hay cortes configurados")
+                                    .setMessage("Configura los tres cortes del curso antes de asignar el examen al GPA.")
+                                    .setPositiveButton("Cerrar", null)
+                                    .show();
+                            return;
+                        }
+                        mostrarDialogoAsignacion(formulario, cortes);
+                    }
+
+                    @Override
+                    public void onFailure(Call<Organizacion> call, Throwable t) {
+                        mostrarFallo(t);
+                    }
+                });
+    }
+
+    private void mostrarDialogoAsignacion(Formulario formulario, List<Corte> cortes) {
         LinearLayout campos = campos();
+        campos.addView(texto("Tipo de parte: Examen · Corte del GPA", 16, true));
+        List<String> opcionesCortes = new ArrayList<>();
+        for (Corte corte : cortes) {
+            opcionesCortes.add("Corte " + corte.numero + " · " + corte.porcentaje + "% del GPA");
+        }
+        Spinner selectorCorte = new Spinner(this);
+        selectorCorte.setAdapter(new ArrayAdapter<>(
+                this, android.R.layout.simple_spinner_dropdown_item, opcionesCortes));
+        campos.addView(selectorCorte);
+
         TextView etiquetaPublicacion = texto("Cuándo mostrar la calificación", 16, true);
         campos.addView(etiquetaPublicacion);
         RadioGroup grupoPublicacion = new RadioGroup(this);
@@ -908,6 +954,7 @@ public class FormulariosActivity extends AppCompatActivity {
             FormularioAsignacionSolicitud solicitud = new FormularioAsignacionSolicitud();
             solicitud.docenteId = usuarioId;
             solicitud.formularioId = formulario.id;
+            solicitud.corteId = cortes.get(selectorCorte.getSelectedItemPosition()).id;
             solicitud.duracionMinutos = minutos;
             solicitud.revisionDocente = publicarDocente.isChecked();
             solicitud.fechaApertura = fechaApertura == null ? null
@@ -962,11 +1009,12 @@ public class FormulariosActivity extends AppCompatActivity {
     }
 
     private void cargarAsignaciones(boolean docente) {
-        if (contenido.getChildCount() == 0) limpiar("Cargando evaluaciones…");
+        limpiar("Cargando evaluaciones…");
         if (llamadaActual != null) llamadaActual.cancel();
         progresoEvaluaciones.setVisibility(View.VISIBLE);
         Call<List<FormularioAsignacion>> llamada =
                 RetrofitClient.getApiService().listarFormulariosCurso(cursoId, usuarioId);
+        llamada.timeout().timeout(30, java.util.concurrent.TimeUnit.SECONDS);
         llamadaActual = llamada;
         llamada.enqueue(new Callback<List<FormularioAsignacion>>() {
             @Override
@@ -1059,15 +1107,67 @@ public class FormulariosActivity extends AppCompatActivity {
     }
 
     private void confirmarPublicarResultados(FormularioAsignacion asignacion) {
-        String mensaje = "Al publicar, los estudiantes podrán ver sus calificaciones y el detalle de sus resultados."
-                + (asignacion.actividadId == null
-                ? ""
-                : "\nLas notas también se sincronizarán con la actividad vinculada y el GPA.");
-        new AlertDialog.Builder(this).setTitle("Publicar calificaciones")
-                .setMessage(mensaje)
+        if (asignacion.actividadId != null || asignacion.corteId != null) {
+            new AlertDialog.Builder(this).setTitle("Publicar calificaciones")
+                    .setMessage("Tipo de parte: Examen.\nAl publicar, los estudiantes podrán ver sus resultados y la nota se registrará en el corte seleccionado para el GPA.")
+                    .setNegativeButton("Cancelar", null)
+                    .setPositiveButton("Publicar", (dialog, which) -> publicarResultados(asignacion, null))
+                    .show();
+            return;
+        }
+
+        Toast.makeText(this, "Cargando cortes del curso…", Toast.LENGTH_SHORT).show();
+        RetrofitClient.getApiService().obtenerOrganizacion(cursoId)
+                .enqueue(new Callback<Organizacion>() {
+                    @Override
+                    public void onResponse(Call<Organizacion> call, Response<Organizacion> response) {
+                        if (!response.isSuccessful() || response.body() == null) {
+                            mostrarError(response);
+                            return;
+                        }
+                        List<Corte> cortes = response.body().getCortes();
+                        if (cortes == null || cortes.isEmpty()) {
+                            new AlertDialog.Builder(FormulariosActivity.this)
+                                    .setTitle("No hay cortes configurados")
+                                    .setMessage("Configura los tres cortes del curso antes de publicar este examen para el GPA.")
+                                    .setPositiveButton("Cerrar", null)
+                                    .show();
+                            return;
+                        }
+                        mostrarDialogoPublicarResultados(asignacion, cortes);
+                    }
+
+                    @Override
+                    public void onFailure(Call<Organizacion> call, Throwable t) {
+                        mostrarFallo(t);
+                    }
+                });
+    }
+
+    private void mostrarDialogoPublicarResultados(FormularioAsignacion asignacion, List<Corte> cortes) {
+        LinearLayout panel = campos();
+        panel.addView(texto("Tipo de parte: Examen\nSe registrará como actividad independiente y su nota contará para el GPA del corte seleccionado.", 15, false));
+
+        List<String> opciones = new ArrayList<>();
+        for (Corte corte : cortes) opciones.add("Corte " + corte.numero + " · " + corte.porcentaje + "% del GPA");
+        Spinner selectorCorte = new Spinner(this);
+        selectorCorte.setAdapter(new ArrayAdapter<>(
+                this, android.R.layout.simple_spinner_dropdown_item, opciones));
+        panel.addView(selectorCorte);
+
+        AlertDialog dialogo = new AlertDialog.Builder(this)
+                .setTitle("Publicar calificaciones")
+                .setView(panel)
                 .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Publicar", (dialog, which) -> publicarResultados(asignacion))
-                .show();
+                .setPositiveButton("Publicar", null)
+                .create();
+        dialogo.setOnShowListener(dialog -> dialogo.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
+                    Corte corte = cortes.get(selectorCorte.getSelectedItemPosition());
+                    publicarResultados(asignacion, corte.id);
+                    dialogo.dismiss();
+                }));
+        dialogo.show();
     }
 
     private void verResultados(FormularioAsignacion asignacion) {
@@ -1144,17 +1244,20 @@ public class FormulariosActivity extends AppCompatActivity {
                 });
     }
 
-    private void publicarResultados(FormularioAsignacion asignacion) {
+    private void publicarResultados(FormularioAsignacion asignacion, Integer corteId) {
         FormularioPublicarSolicitud solicitud = new FormularioPublicarSolicitud();
         solicitud.docenteId = usuarioId;
+        solicitud.corteId = corteId;
         RetrofitClient.getApiService().publicarResultados(asignacion.id, solicitud)
                 .enqueue(new Callback<FormularioAsignacion>() {
                     @Override
                     public void onResponse(Call<FormularioAsignacion> call, Response<FormularioAsignacion> response) {
                         if (response.isSuccessful()) {
+                            FormularioAsignacion publicada = response.body();
                             Toast.makeText(FormulariosActivity.this,
-                                    "Resultados publicados" + (asignacion.actividadId == null
-                                            ? "" : "; notas sincronizadas con la actividad y el GPA"),
+                                    "Resultados publicados" + (publicada != null
+                                            && (publicada.actividadId != null || publicada.corteId != null)
+                                            ? "; examen vinculado al GPA" : ""),
                                     Toast.LENGTH_LONG).show();
                             cargarAsignacionesDocente();
                         } else mostrarError(response);
@@ -1230,10 +1333,17 @@ public class FormulariosActivity extends AppCompatActivity {
                 }
                 @Override
                 public void onFinish() {
-                    Toast.makeText(FormulariosActivity.this,
-                            "Se agotó el tiempo. El servidor ya no aceptará respuestas.", Toast.LENGTH_LONG).show();
-                    if (dialogoPregunta != null) dialogoPregunta.dismiss();
-                    cargarAsignacionesEstudiante();
+                    if (dialogoPregunta != null) {
+                        dialogoPregunta.setOnCancelListener(null);
+                        dialogoPregunta.dismiss();
+                        dialogoPregunta = null;
+                    }
+                    new AlertDialog.Builder(FormulariosActivity.this)
+                            .setTitle("Tiempo finalizado")
+                            .setMessage("La evaluación se enviará con las respuestas que alcanzaste a guardar. No podrás continuar respondiendo.")
+                            .setCancelable(false)
+                            .setPositiveButton("Enviar respuestas", (dialog, which) -> enviarRespuestas())
+                            .show();
                 }
             }.start();
         }
@@ -1331,9 +1441,11 @@ public class FormulariosActivity extends AppCompatActivity {
         solicitud.estudianteId = usuarioId;
         solicitud.respuestas = new ArrayList<>();
         for (int i = 0; i < intentoActual.preguntas.size(); i++) {
+            List<Integer> seleccionadas = respuestasActuales.get(i);
+            if (seleccionadas.isEmpty()) continue;
             FormularioEnvioSolicitud.Respuesta respuesta = new FormularioEnvioSolicitud.Respuesta();
             respuesta.preguntaId = intentoActual.preguntas.get(i).id;
-            respuesta.opcionIds = new ArrayList<>(respuestasActuales.get(i));
+            respuesta.opcionIds = new ArrayList<>(seleccionadas);
             solicitud.respuestas.add(respuesta);
         }
         detenerTemporizador();
