@@ -48,4 +48,3 @@ La configuración actual permite HTTP sin TLS para desarrollo local. Para una pu
 - `app/src/main/java/com/example/backendcursos/models`: modelos de datos.
 - `app/src/main/java/com/example/backendcursos/repositories`: acceso a datos y coordinación con la API.
 - `app/src/main/res`: recursos y diseños Android.
-
